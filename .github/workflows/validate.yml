@@ -80,6 +80,8 @@ jobs:
           wp core install --url=http://127.0.0.1:8080 --title="RAR CI" --admin_user=admin --admin_password=admin --admin_email=ci@example.com --skip-email --quiet
           wp rewrite structure '/%postname%/' --quiet
           wp plugin install woocommerce --activate --quiet
+          # Otherwise WooCommerce's setup-wizard redirect ends the next "wp plugin" command (WP-CLI 3).
+          wp transient delete _wc_activation_redirect || true
           wp option update woocommerce_currency BDT
           wp option update woocommerce_default_country 'BD:BD-13'
           wp option update timezone_string Asia/Dhaka
@@ -87,6 +89,7 @@ jobs:
           cp -r ../plugin wp-content/plugins/rar-woo-stock-order
           rm -rf wp-content/plugins/rar-woo-stock-order/.git
           wp plugin activate rar-woo-stock-order
+          wp plugin is-active rar-woo-stock-order
           wp rewrite flush --quiet
       - name: Make the test site deterministic
         run: |
