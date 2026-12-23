@@ -2,14 +2,14 @@
 
 Mobile-first **WooCommerce stock manager and staff order entry app (PWA)** for teams that work mainly from their phones.
 
-![Version](https://img.shields.io/badge/version-1.6.0-15234a) ![WordPress](https://img.shields.io/badge/WordPress-6.3%2B-21759b) ![WooCommerce](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3) ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)
+![Version](https://img.shields.io/badge/version-1.6.1-15234a) ![WordPress](https://img.shields.io/badge/WordPress-6.3%2B-21759b) ![WooCommerce](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3) ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)
 
 ## ⬇️ Download
 
 | What | Direct link |
 |---|---|
 | **Plugin (always the latest)** | [rar-woo-stock-order.zip](https://github.com/ruhulaminrevens/RAR-Woo-Stock-Order-Pro/releases/latest/download/rar-woo-stock-order.zip) |
-| Plugin v1.5.0 | [rar-woo-stock-order-v1.5.0.zip](https://github.com/ruhulaminrevens/RAR-Woo-Stock-Order-Pro/raw/main/dist/rar-woo-stock-order-v1.5.0.zip) |
+| Plugin v1.6.1 | [rar-woo-stock-order-v1.6.1.zip](https://github.com/ruhulaminrevens/RAR-Woo-Stock-Order-Pro/raw/main/dist/rar-woo-stock-order-v1.6.1.zip) |
 | All versions & release notes | [Releases](https://github.com/ruhulaminrevens/RAR-Woo-Stock-Order-Pro/releases) |
 | **Staff app (phone)** | No app-store download: open `https://your-site.com/staff/` on the phone and tap **Install app** — or scan the QR poster from **WooCommerce → Stock & Order → QR code**. For nabiad.com: **https://www.nabiad.com/staff/** |
 
@@ -128,7 +128,7 @@ RAR-Woo-Stock-Order-Pro/
 ├── .github/workflows/validate.yml    ← automated checks (CI)
 ├── dist/
 │   ├── rar-woo-stock-order.zip        ← latest installable plugin
-│   └── rar-woo-stock-order-v1.6.0.zip ← this version
+│   └── rar-woo-stock-order-v1.6.1.zip ← this version
 ├── rar-woo-stock-order.php            ← plugin source code
 ├── includes/
 ├── assets/ (css, js, icons)

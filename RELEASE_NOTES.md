@@ -1,3 +1,13 @@
+# RAR Woo Stock & Order v1.6.1
+
+**Release date:** 2026-12-23
+
+- **Staff login:** wrong passwords on `/staff/` are counted once, not twice, when RAR Admin Studio 1.0.1 is active.
+
+**Download:** `rar-woo-stock-order.zip` (always latest) or `rar-woo-stock-order-v1.6.1.zip`. Upgrade: back up → Plugins → Upload → *Replace current with uploaded*.
+
+---
+
 # RAR Woo Stock & Order v1.6.0
 
 **Release date:** 2026-11-26
