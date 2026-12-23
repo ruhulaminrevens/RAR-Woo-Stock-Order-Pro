@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1 — 2026-12-23
+
+### Fixed
+- **Staff locked twice.** With RAR Admin Studio active, each wrong password on `/staff/` was counted by both plugins (5 and 6 attempts, different pause times), and *Clear all login locks* left Admin Studio's lock in place. The staff form now uses only its own limit. Needs RAR Admin Studio 1.0.1; harmless with older versions.
+
 ## 1.6.0 — 2026-11-26
 
 Reports, stock add, themes and access control.

@@ -167,6 +167,9 @@ class RAR_WSO_PWA {
             return __( 'Enter your username and password.', 'rar-woo-stock-order' );
         }
 
+        // This form has its own limit (checked above, cleared from Tools). Tell RAR Admin
+        // Studio's sign-in limiter to leave it alone, or staff are locked twice.
+        add_filter( 'rar_as_guard_applies', '__return_false' );
         $user = wp_signon(
             array(
                 'user_login'    => $login,
@@ -175,6 +178,7 @@ class RAR_WSO_PWA {
             ),
             is_ssl()
         );
+        remove_filter( 'rar_as_guard_applies', '__return_false' );
 
         if ( is_wp_error( $user ) ) {
             $code = $user->get_error_code();

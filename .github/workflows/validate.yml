@@ -80,6 +80,8 @@ jobs:
           wp core install --url=http://127.0.0.1:8080 --title="RAR CI" --admin_user=admin --admin_password=admin --admin_email=ci@example.com --skip-email --quiet
           wp rewrite structure '/%postname%/' --quiet
           wp plugin install woocommerce --activate --quiet
+          # Otherwise WooCommerce's setup-wizard redirect ends the next "wp plugin" command (WP-CLI 3).
+          wp transient delete _wc_activation_redirect || true
           wp option update woocommerce_currency BDT
           wp option update woocommerce_default_country 'BD:BD-13'
           wp option update timezone_string Asia/Dhaka
@@ -87,6 +89,7 @@ jobs:
           cp -r ../plugin wp-content/plugins/rar-woo-stock-order
           rm -rf wp-content/plugins/rar-woo-stock-order/.git
           wp plugin activate rar-woo-stock-order
+          wp plugin is-active rar-woo-stock-order
           wp rewrite flush --quiet
       - name: Make the test site deterministic
         run: |
@@ -169,8 +172,8 @@ jobs:
           name: rar-woo-stock-order-zip
           path: rar-woo-stock-order-v*.zip
 
-  release_v160:
-    name: Publish requested v1.6.0 release
+  release:
+    name: Publish release
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: package
     runs-on: ubuntu-latest
@@ -178,24 +181,19 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish exact reviewed distribution ZIP once
+      - name: Publish the reviewed distribution ZIP once per version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          asset=dist/rar-woo-stock-order-v1.6.0.zip
-          tag=v1.6.0
-          expected=7f19d738f802529fb18f5b2f8c896ef07ccd0a57
           version=$(grep -m1 -oP '^\s*\*\s*Version:\s*\K[0-9.]+' rar-woo-stock-order.php)
-          if [ "$version" != 1.6.0 ]; then
-            echo "Not the requested version; skipping."
-            exit 0
-          fi
+          tag="v$version"
+          asset="dist/rar-woo-stock-order-v$version.zip"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release already exists; leaving it untouched."
             exit 0
           fi
-          test "$(git hash-object "$asset")" = "$expected"
           unzip -tq "$asset"
-          gh release create "$tag" "$asset" --target "$GITHUB_SHA" --title "v1.6.0" --notes "Reports, manager stock and product creation, theme and app identity, access control, and corrected report range smoke coverage. CI passed before publishing."
-          gh release view "$tag" --json tagName,url,assets
+          unzip -p "$asset" rar-woo-stock-order/rar-woo-stock-order.php | cmp - rar-woo-stock-order.php
+          cmp "$asset" dist/rar-woo-stock-order.zip
+          gh release create "$tag" "$asset" dist/rar-woo-stock-order.zip --target "$GITHUB_SHA" --title "$tag" --notes-file RELEASE_NOTES.md --latest
